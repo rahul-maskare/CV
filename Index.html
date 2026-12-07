@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rahul@kali-sec:~# | Rahul Maskare — Cybersecurity &amp; Network Security Engineer</title>
+  <meta name="description" content="Interactive 3D Ethical Hacker Terminal & Cyber-Defense Portfolio of Rahul Maskare, Cybersecurity & Network Security Engineer. Verified Europass credentials across banking infrastructure, network security, and software support." />
+
+  <!-- Google Fonts: JetBrains Mono, Fira Code, Space Grotesk, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            obsidian: '#030508',
+            midnight: '#070d17',
+            phosphor: '#00ff9d',
+            cyberCyan: '#00e5ff',
+            cyberAmber: '#f59e0b',
+            cyberCrimson: '#f43f5e',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js, GSAP & Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #030508;
+      --bg-midnight: #070d17;
+      --phosphor: #00ff9d;
+      --cyber-cyan: #00e5ff;
+      --border-dim: rgba(0, 255, 157, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::selection {
+      background: rgba(0, 255, 157, 0.25);
+      color: #ffffff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030508;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00ff9d, #00e5ff);
+      border-radius: 9999px;
+    }
+
+    /* Subtle CRT Scanline & Cyber Grid */
+    .cyber-scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.26) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    .cyber-grid-bg {
+      background-color: #030508;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 255, 157, 0.08), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 85% 35%, rgba(0, 229, 255, 0.07), transparent 60%),
+        linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Terminal Glass Panel with 3D Specular Hover */
+    .term-panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(7, 13, 23, 0.9) 0%, rgba(3, 5, 8, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 255, 157, 0.18);
+      border-radius: 0.9rem;
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 0 rgba(0, 255, 157, 0.08);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    .term-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 255, 157, 0.11),
+        rgba(0, 229, 255, 0.04) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .term-panel:hover {
+      border-color: rgba(0, 255, 157, 0.5);
+      box-shadow:
+        0 24px 60px -15px rgba(0, 255, 157, 0.14),
+        inset 0 1px 0 0 rgba(0, 255, 157, 0.22);
+    }
+
+    .term-panel:hover::before {
+      opacity: 1;
+    }
+
+    .term-panel > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Blinking Terminal Cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background-color: #00ff9d;
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blinkAnim 1s steps(2, start) infinite;
+    }
+
+    @keyframes blinkAnim {
+      to {
+        visibility: hidden;
+      }
+    }
+
+    /* Phosphor & Cyan Glow */
+    .glow-phosphor {
+      text-shadow: 0 0 14px rgba(0, 255, 157, 0.45);
+    }
+    .glow-cyan {
+      text-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+    }
+
+    /* Action Buttons */
+    .btn-hacker-primary {
+      background: linear-gradient(135deg, #00ff9d 0%, #00e5ff 100%);
+      color: #030508;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      border-radius: 0.6rem;
+      box-shadow: 0 0 22px rgba(0, 255, 157, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+    .btn-hacker-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(0, 255, 157, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-hacker-outline {
+      background: rgba(7, 13, 23, 0.88);
+      border: 1px solid rgba(0, 255, 157, 0.34);
+      color: #00ff9d;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 0.6rem;
+      transition: all 0.2s ease;
+    }
+    .btn-hacker-outline:hover {
+      background: rgba(0, 255, 157, 0.12);
+      border-color: #00ff9d;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.22);
+    }
+
+    .btn-intrusion {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    .btn-intrusion:hover {
+      background: rgba(244, 63, 94, 0.26);
+      border-color: #f43f5e;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
+    }
+
+    /* Timeline Spine */
+    .hacker-spine {
+      background: linear-gradient(180deg, #00ff9d 0%, #00e5ff 60%, rgba(0, 255, 157, 0.2) 100%);
+      box-shadow: 0 0 14px rgba(0, 255, 157, 0.4);
+    }
+
+    /* ==================== CLEAN RECRUITER VIEW (LIGHT EXECUTIVE MODE) ==================== */
+    body.recruiter-view {
+      background-color: #f8fafc !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+    body.recruiter-view #matrix-bg-canvas,
+    body.recruiter-view .cyber-scanlines {
+      display: none !important;
+    }
+    body.recruiter-view header {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-bottom-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    body.recruiter-view .telemetry-strip {
+      background-color: #f1f5f9 !important;
+      border-bottom-color: #e2e8f0 !important;
+      color: #475569 !important;
+    }
+    body.recruiter-view .term-panel {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08) !important;
+      color: #0f172a !important;
+      transform: none !important;
+    }
+    body.recruiter-view .term-panel::before {
+      display: none !important;
+    }
+    body.recruiter-view .text-white {
+      color: #0f172a !important;
+    }
+    body.recruiter-view .text-slate-200,
+    body.recruiter-view .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.recruiter-view .text-slate-400,
+    body.recruiter-view .text-slate-500 {
+      color: #64748b !important;
+    }
+    body.recruiter-view .text-\[\#00ff9d\],
+    body.recruiter-view .text-\[\#00e5ff\] {
+      color: #0369a1 !important;
+      text-shadow: none !important;
+    }
+    body.recruiter-view .bg-\[\#030508\],
+    body.recruiter-view .bg-\[\#050a12\],
+    body.recruiter-view .bg-\[\#050911\],
+    body.recruiter-view .bg-\[\#070d17\] {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.recruiter-view .btn-hacker-primary {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2) !important;
+    }
+    body.recruiter-view .btn-hacker-outline {
+      background: #ffffff !important;
+      border-color: #0284c7 !important;
+      color: #0369a1 !important;
+      box-shadow: none !important;
+    }
+    body.recruiter-view footer {
+      background-color: #f1f5f9 !important;
+      border-top-color: #cbd5e1 !important;
+      color: #475569 !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .term-panel {
+        transform: none !important;
+      }
+      #boot-overlay {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-print-area, #cv-print-area * {
+        visibility: visible;
+      }
+      #cv-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body class="cyber-grid-bg antialiased relative selection:bg-[#00ff9d]/25">
+
+  <!-- Subtle Matrix / Hex Stream Background Canvas -->
+  <canvas id="matrix-bg-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-[0.15]"></canvas>
+
+  <!-- Subtle CRT Scanline Overlay -->
+  <div class="fixed inset-0 cyber-scanlines pointer-events-none z-[1] opacity-40"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-[#030508]">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-[#00ff9d] via-[#00e5ff] to-[#00ff9d] shadow-[0_0_10px_#00ff9d]"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 right-5 z-[95] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== 1. FULLSCREEN HACKER TERMINAL BOOT OVERLAY ==================== -->
+  <div id="boot-overlay" role="dialog" aria-modal="true" aria-label="System Boot Sequence" class="fixed inset-0 z-[100] bg-[#030508] flex flex-col justify-between p-5 sm:p-10 font-mono">
+    <!-- Top Boot Header -->
+    <div class="flex items-center justify-between border-b border-[#00ff9d]/20 pb-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#00ff9d] animate-pulse"></span>
+        <span class="text-[#00ff9d] font-semibold">RAHUL-SEC BIOS // KALI-KERNEL v6.1.0-NETSEC</span>
+      </div>
+      <span class="hidden sm:inline text-[#00e5ff]">MODE: VERIFIED_EUROPASS_ONLY</span>
+    </div>
+
+    <!-- Center Live Boot Log & Auto-Typing Loader -->
+    <div class="max-w-3xl w-full mx-auto my-auto space-y-6">
+      <div class="p-5 sm:p-7 rounded-xl bg-[#070d17]/95 border border-[#00ff9d]/30 shadow-[0_0_40px_rgba(0,255,157,0.1)] space-y-3">
+        <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-2.5">
+          <span>tty1 — /dev/rahul_maskare</span>
+          <span class="text-[#00ff9d]">SHA-256 INTEGRITY CHECK: PASS</span>
+        </div>
+
+        <div id="boot-log-lines" class="space-y-2 text-xs sm:text-sm min-h-[168px]">
+          <!-- Populated sequentially by JS -->
+        </div>
+
+        <!-- Live Typing Command Prompt -->
+        <div class="pt-2 border-t border-slate-800/80 text-xs sm:text-sm">
+          <span class="text-[#00ff9d] font-semibold">rahul@kali-sec:~$</span>
+          <span id="boot-typed-cmd" class="text-white ml-1.5"></span><span class="cursor-blink"></span>
+        </div>
+      </div>
+
+      <!-- Boot Progress Bar -->
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs text-slate-400">
+          <span id="boot-status-label">Initializing cyber-defense environment...</span>
+          <span id="boot-percent" class="text-[#00ff9d] font-bold">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[#070d17] border border-[#00ff9d]/25 overflow-hidden">
+          <div id="boot-progress-bar" class="h-full w-0 bg-gradient-to-r from-[#00ff9d] to-[#00e5ff] transition-all duration-150"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Skip / Enter Trigger -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#00ff9d]/20 pt-4 text-xs">
+      <span class="text-slate-500">Press <kbd class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">ENTER</kbd> or <kbd class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">ESC</kbd> to bypass boot sequence</span>
+      <button id="skip-boot-btn" class="btn-hacker-primary px-5 py-2.5 text-xs uppercase tracking-wider cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00ff9d]">
+        [ SKIP / ENTER SYSTEM ]
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PERSISTENT TOP TERMINAL & RECRUITER HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-[#00ff9d]/20 bg-[#030508]/92 backdrop-blur-xl font-mono transition-colors">
+    <!-- Micro Telemetry Strip -->
+    <div class="telemetry-strip border-b border-slate-800/80 bg-[#05080f] px-4 sm:px-6 lg:px-8 py-1.5 text-[11px] text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <span class="inline-flex items-center gap-1.5 text-[#00ff9d]">
+            <span class="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
+            <span id="telemetry-status-text">SOC_PERIMETER: PROTECTED</span>
+          </span>
+          <span class="hidden sm:inline text-slate-600">|</span>
+          <span class="hidden sm:inline text-[#00e5ff]">EUROPASS_VERIFIED</span>
+          <span class="hidden md:inline text-slate-600">|</span>
+          <span class="hidden md:inline text-amber-400">PRIVACY: PII_REDACTED</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span>SESSION UPTIME: <strong id="session-uptime" class="text-white">00:00:00</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Command Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 sm:h-16">
+        <!-- Terminal Prompt Brand -->
+        <a href="#hero" class="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-[#00ff9d] rounded-lg px-1.5 py-1">
+          <span class="text-[#00ff9d] font-bold text-xs sm:text-sm glow-phosphor">rahul@kali-sec</span>
+          <span class="text-slate-500 text-xs sm:text-sm">:</span>
+          <span class="text-[#00e5ff] text-xs sm:text-sm">~/portfolio$</span>
+          <span class="w-2 h-4 bg-[#00ff9d] inline-block animate-pulse"></span>
+        </a>
+
+        <!-- Desktop Directory Navigation -->
+        <nav aria-label="Portfolio Directory Navigation" class="hidden xl:flex items-center gap-1 text-xs">
+          <a href="#about" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./about</a>
+          <a href="#experience" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./exp</a>
+          <a href="#skills" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./skills</a>
+          <a href="#certifications" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./certs</a>
+          <a href="#projects" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./projects</a>
+          <a href="#education" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./edu</a>
+          <a href="#contact" class="px-2.5 py-1.5 rounded hover:bg-[#00ff9d]/10 text-slate-300 hover:text-[#00ff9d] transition">./contact</a>
+        </nav>
+
+        <!-- Right Controls: Clean Recruiter View Toggle, Interactive Shell Drawer & Mobile Drawer -->
+        <div class="flex items-center gap-2">
+          <button id="toggle-recruiter-view-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#00e5ff]/12 hover:bg-[#00e5ff]/22 border border-[#00e5ff]/40 text-[#00e5ff] text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+            <i data-lucide="file-user" class="w-3.5 h-3.5"></i>
+            <span id="recruiter-toggle-label">[ CLEAN RECRUITER VIEW ]</span>
+          </button>
+
+          <button id="toggle-drawer-shell-btn" type="button" class="btn-hacker-outline px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00ff9d]">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">&gt;_ SHELL</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation" aria-expanded="false" class="xl:hidden p-2 rounded-lg bg-[#070d17] border border-slate-800 text-[#00ff9d] hover:border-[#00ff9d] focus:outline-none">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Directory Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-[#00ff9d]/20 bg-[#030508]/98 px-4 pt-3 pb-5 space-y-1 text-xs">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded text-slate-300 hover:bg-[#00ff9d]/10 hover:text-[#00ff9d]">$ cd ./about</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded text-slate-300 hover:bg-[#00ff9d]/10 hover:text-[#00ff9d]">$ cd ./exp</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded text-slate-300 hover:bg-[#00ff9d]/10 hover:text-[#00ff9d]">$ cd ./skills</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded text-slate-300 hover:bg-[#00ff9d]/10 hover:text-[#00ff9d]">$ cd ./certs</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded text-slate-300 hover:bg-[#00ff9d]/10 hover:text-[#00ff9d]">$ cd ./projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2 rounded text-slate-300 hover:bg-[#00ff9d]/10 hover:text-[#00ff9d]">$ cd ./edu</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded text-[#00ff9d] font-semibold hover:bg-[#00ff9d]/10">$ cd ./contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ==================== 3. HERO: LIVE HACKER TERMINAL + 3D NETWORK CORE & INTRUSION TRACE ==================== -->
+    <section id="hero" class="relative min-h-[88vh] flex items-center py-10 lg:py-16 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+
+        <!-- Executive Recruiter Quick-Print Banner (Visible prominently in Clean Recruiter View) -->
+        <div id="recruiter-quick-banner" class="hidden mb-6 p-4 rounded-xl bg-sky-50 border border-sky-200 flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-700 shrink-0"></i>
+            <span class="text-xs sm:text-sm text-slate-700">
+              <strong>Clean Recruiter View Active</strong> — Showing verified Europass credentials in high-contrast executive layout.
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="window.print()" type="button" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-slate-800">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print / Save PDF</span>
+            </button>
+            <button id="exit-recruiter-banner-btn" type="button" class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 font-mono text-xs cursor-pointer hover:bg-slate-100">
+              [ HACKER TERMINAL ]
+            </button>
+          </div>
+        </div>
+
+        <!-- Identity Header Banner -->
+        <div class="mb-8 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00ff9d]/10 border border-[#00ff9d]/30 font-mono text-xs text-[#00ff9d]">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>VERIFIED EUROPASS IDENTITY // NO FABRICATED METRICS</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+            Rahul <span class="text-[#00ff9d] glow-phosphor">Maskare</span>
+          </h1>
+          <p class="text-lg sm:text-xl lg:text-2xl font-display font-semibold text-[#00e5ff]">
+            Cybersecurity &amp; Network Security Engineer
+          </p>
+          <p class="font-mono text-xs sm:text-sm text-slate-300 border-l-2 border-[#00ff9d] pl-3.5">
+            &gt; Securing Networks. Protecting Data. Building a Safer Digital World.
+          </p>
+        </div>
+
+        <!-- Split 12-Col Grid: Interactive Live-Typing Hacker Console (Left) + 3D Cyber Core (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+          <!-- Left 7 Cols: Live-Typing Interactive Terminal Window -->
+          <div class="lg:col-span-7 term-panel flex flex-col justify-between min-h-[470px]">
+            <!-- Window Titlebar -->
+            <div class="flex items-center justify-between px-4 py-3 bg-[#050a12] border-b border-[#00ff9d]/20 font-mono text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-[#00ff9d]/80"></span>
+                <span class="ml-2 text-slate-400">bash — rahul@kali-sec:~/portfolio</span>
+              </div>
+              <span class="text-[10px] text-[#00ff9d] hidden sm:inline">INTERACTIVE CLI READY</span>
+            </div>
+
+            <!-- Scrollable Terminal Output Feed -->
+            <div id="hero-terminal-output" class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2.5 overflow-y-auto max-h-[330px] flex-1 leading-relaxed">
+              <!-- Auto-typed script & SOC logs appear here -->
+            </div>
+
+            <!-- Quick Command Chips -->
+            <div class="px-4 py-2.5 bg-[#050911] border-t border-slate-800/80 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+              <span class="text-slate-500 mr-1">Exec:</span>
+              <button type="button" data-cmd="whoami" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00ff9d]/15 text-[#00ff9d] border border-slate-800 hover:border-[#00ff9d]/40 transition cursor-pointer">whoami</button>
+              <button type="button" data-cmd="cat experience.log" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00ff9d]/15 text-[#00e5ff] border border-slate-800 hover:border-[#00e5ff]/40 transition cursor-pointer">cat experience.log</button>
+              <button type="button" data-cmd="ls -la ./skills" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00ff9d]/15 text-slate-200 border border-slate-800 hover:border-[#00ff9d]/40 transition cursor-pointer">ls -la ./skills</button>
+              <button type="button" data-cmd="cat certs.json" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00ff9d]/15 text-slate-200 border border-slate-800 hover:border-[#00ff9d]/40 transition cursor-pointer">cat certs.json</button>
+              <button type="button" data-cmd="./run_project.sh" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00ff9d]/15 text-amber-300 border border-slate-800 hover:border-amber-400/40 transition cursor-pointer">./run_project.sh</button>
+              <button type="button" data-cmd="./trace_intrusion.sh" class="quick-cmd-btn px-2 py-1 rounded bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/60 transition cursor-pointer">./trace_intrusion.sh</button>
+              <button type="button" data-cmd="gui --clean" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00e5ff]/15 text-[#00e5ff] border border-slate-800 transition cursor-pointer">gui --clean</button>
+              <button type="button" data-cmd="help" class="quick-cmd-btn px-2 py-1 rounded bg-slate-900 hover:bg-[#00ff9d]/15 text-slate-400 border border-slate-800 transition cursor-pointer">help</button>
+            </div>
+
+            <!-- Live Command Input Line -->
+            <form id="hero-terminal-form" class="px-4 py-3 bg-[#030508] border-t border-[#00ff9d]/25 flex items-center gap-2 font-mono text-xs sm:text-sm">
+              <label for="hero-terminal-input" class="text-[#00ff9d] font-bold shrink-0">rahul@kali-sec:~$</label>
+              <input
+                id="hero-terminal-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Type a command (help, trace, gui --clean, education, volunteering, clear)..."
+                class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none"
+              />
+            </form>
+          </div>
+
+          <!-- Right 5 Cols: Interactive Three.js 3D Network Core & Live Intrusion Trace -->
+          <div class="lg:col-span-5 term-panel flex flex-col justify-between min-h-[470px]">
+            <!-- 3D Viewport Top HUD -->
+            <div class="px-4 py-3 bg-[#050a12] border-b border-[#00ff9d]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px]">
+              <span class="text-[#00e5ff] font-semibold">3D_NETWORK_CORE // WEBGL</span>
+              <div role="group" aria-label="3D Network Visualization Mode" class="flex flex-wrap items-center gap-1">
+                <button data-mode="core" class="scene-mode-btn active px-2 py-1 rounded bg-[#00ff9d]/15 text-[#00ff9d] border border-[#00ff9d]/40 cursor-pointer transition">[01] NETWORK_CORE</button>
+                <button data-mode="packets" class="scene-mode-btn px-2 py-1 rounded text-slate-400 hover:text-white border border-transparent cursor-pointer transition">[02] PACKET_TRACE</button>
+                <button data-mode="firewall" class="scene-mode-btn px-2 py-1 rounded text-slate-400 hover:text-white border border-transparent cursor-pointer transition">[03] FIREWALL_MESH</button>
+              </div>
+            </div>
+
+            <!-- Intrusion Trace Action Strip -->
+            <div class="px-4 py-2 bg-[#070d17]/90 border-b border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[11px]">
+              <span id="3d-node-telemetry" class="text-slate-400">PERIMETER_STATE: <strong class="text-[#00ff9d]">NOMINAL</strong></span>
+              <button id="trigger-intrusion-btn" type="button" class="btn-intrusion px-2.5 py-1 text-[11px] inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+                <span>[ ./trace_intrusion.sh ]</span>
+              </button>
+            </div>
+
+            <!-- Three.js Canvas Mount -->
+            <div id="hero-3d-canvas" class="relative w-full h-[310px] sm:h-[340px] flex-1 cursor-grab active:cursor-grabbing"></div>
+
+            <!-- 3D Viewport Bottom Status & Verified Links -->
+            <div class="px-4 py-3 bg-[#050a12] border-t border-[#00ff9d]/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+              <span class="text-slate-400">3D Parallax: <strong class="text-[#00ff9d]">ACTIVE</strong></span>
+              <div class="flex items-center gap-2">
+                <button id="open-cv-btn" type="button" class="px-2.5 py-1 rounded bg-[#00ff9d]/15 hover:bg-[#00ff9d]/25 text-[#00ff9d] border border-[#00ff9d]/40 cursor-pointer transition">
+                  [Verified CV]
+                </button>
+                <a href="https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/rahul-maskare/f87436ec-afce-482b-94ba-5e01ee279b0f?view=html" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#00e5ff]/15 hover:bg-[#00e5ff]/25 text-[#00e5ff] border border-[#00e5ff]/40 transition">
+                  [Europass ↗]
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT ME (VERIFIED DOMAINS) ==================== -->
+    <section id="about" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 space-y-2">
+          <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+            <span>rahul@kali-sec:~/portfolio$ </span>
+            <span class="typed-section-cmd" data-cmd="cat /etc/profile/about_rahul.md">cat /etc/profile/about_rahul.md</span><span class="cursor-blink"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">About Rahul Maskare</h2>
+          <p class="text-slate-300 max-w-3xl text-sm sm:text-base leading-relaxed">
+            Cybersecurity and Network Security Engineer with verified experience across banking network infrastructure, enterprise network monitoring, vulnerability assessment, information security, and state government software support.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="term-panel p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00ff9d]">[MODULE_01]</span>
+              <i data-lucide="shield" class="w-5 h-5 text-[#00ff9d]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Cybersecurity &amp; Information Security</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Applying defensive security methodologies, system hardening awareness, and security compliance coordination across institutional environments.
+            </p>
+          </div>
+
+          <div class="term-panel p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00e5ff]">[MODULE_02]</span>
+              <i data-lucide="network" class="w-5 h-5 text-[#00e5ff]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Network Engineering</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Hands-on routing and switching operations, branch connectivity support, and infrastructure reliability engineering.
+            </p>
+          </div>
+
+          <div class="term-panel p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00ff9d]">[MODULE_03]</span>
+              <i data-lucide="landmark" class="w-5 h-5 text-[#00ff9d]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Banking Infrastructure</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Dedicated Network Engineer experience supporting the Indian Bank project across Digitide Solutions Limited and Parishram Resources I Pvt. Ltd.
+            </p>
+          </div>
+
+          <div class="term-panel p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00e5ff]">[MODULE_04]</span>
+              <i data-lucide="activity" class="w-5 h-5 text-[#00e5ff]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Network Monitoring</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Continuous monitoring of network connectivity, link fault isolation, and timely incident resolution to uphold operational availability.
+            </p>
+          </div>
+
+          <div class="term-panel p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00ff9d]">[MODULE_05]</span>
+              <i data-lucide="scan-line" class="w-5 h-5 text-[#00ff9d]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Vulnerability Assessment</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Performing vulnerability scanning and security posture verification utilizing Kali Linux and structured diagnostic workflows.
+            </p>
+          </div>
+
+          <div class="term-panel p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00e5ff]">[MODULE_06]</span>
+              <i data-lucide="wrench" class="w-5 h-5 text-[#00e5ff]"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Software Support &amp; e-Governance</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Application troubleshooting and database-backed software support at MP Pollution Control Board, plus digital e-Governance delivery via CSC.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROFESSIONAL EXPERIENCE (EXACT 4 EUROPASS ROLES) ==================== -->
+    <section id="experience" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 space-y-2">
+          <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+            <span>rahul@kali-sec:~/portfolio$ </span>
+            <span class="typed-section-cmd" data-cmd="cat /var/log/career_timeline.log">cat /var/log/career_timeline.log</span><span class="cursor-blink"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Professional Experience</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Strictly verified career timeline sourced directly from Rahul Maskare's Europass profile.
+          </p>
+        </div>
+
+        <div class="relative pl-7 sm:pl-11 space-y-8">
+          <div class="absolute left-2.5 sm:left-4 top-3 bottom-3 w-[2px] hacker-spine rounded-full"></div>
+
+          <!-- Role 1 -->
+          <article class="relative">
+            <div class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#030508] border-2 border-[#00ff9d] shadow-[0_0_12px_#00ff9d]"></div>
+            <div class="term-panel p-6 sm:p-7">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <span class="font-mono text-xs text-[#00ff9d]">[ROLE_01]</span>
+                  <h3 class="text-xl font-bold text-white mt-0.5">Network Engineer — Indian Bank Project</h3>
+                  <p class="text-[#00e5ff] font-mono text-xs sm:text-sm mt-0.5">Digitide Solutions Limited</p>
+                </div>
+                <span class="px-3 py-1 rounded bg-[#00ff9d]/10 border border-[#00ff9d]/30 font-mono text-xs text-[#00ff9d]">
+                  May 2026 – August 2026
+                </span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
+                <li class="flex items-start gap-2"><span class="text-[#00ff9d]">&gt;</span><span>Network engineering and operational support for Indian Bank infrastructure.</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#00ff9d]">&gt;</span><span>Network connectivity monitoring, troubleshooting, and infrastructure reliability maintenance.</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="relative">
+            <div class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#030508] border-2 border-[#00e5ff] shadow-[0_0_12px_#00e5ff]"></div>
+            <div class="term-panel p-6 sm:p-7">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <span class="font-mono text-xs text-[#00e5ff]">[ROLE_02]</span>
+                  <h3 class="text-xl font-bold text-white mt-0.5">Network Engineer — Indian Bank Project</h3>
+                  <p class="text-[#00e5ff] font-mono text-xs sm:text-sm mt-0.5">Parishram Resources I Pvt. Ltd.</p>
+                </div>
+                <span class="px-3 py-1 rounded bg-[#00e5ff]/10 border border-[#00e5ff]/30 font-mono text-xs text-[#00e5ff]">
+                  May 2025 – April 2026
+                </span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
+                <li class="flex items-start gap-2"><span class="text-[#00e5ff]">&gt;</span><span>Network engineering, routing/switching operations, and branch connectivity support for the Indian Bank project.</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#00e5ff]">&gt;</span><span>Enterprise network monitoring, incident resolution, and security compliance coordination.</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="relative">
+            <div class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#030508] border-2 border-[#00ff9d]"></div>
+            <div class="term-panel p-6 sm:p-7">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <span class="font-mono text-xs text-[#00ff9d]">[ROLE_03]</span>
+                  <h3 class="text-xl font-bold text-white mt-0.5">Software Support Engineer — MP Pollution Control Board</h3>
+                  <p class="text-[#00ff9d] font-mono text-xs sm:text-sm mt-0.5">Primeone Workforce Private Limited</p>
+                </div>
+                <span class="px-3 py-1 rounded bg-[#00ff9d]/10 border border-[#00ff9d]/30 font-mono text-xs text-[#00ff9d]">
+                  June 2023 – April 2025
+                </span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
+                <li class="flex items-start gap-2"><span class="text-[#00ff9d]">&gt;</span><span>Software support engineering for MP Pollution Control Board digital systems and departmental applications.</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#00ff9d]">&gt;</span><span>Technical troubleshooting, database-backed application assistance, and user issue resolution.</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="relative">
+            <div class="absolute -left-[25px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-[#030508] border-2 border-slate-400"></div>
+            <div class="term-panel p-6 sm:p-7">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <span class="font-mono text-xs text-slate-400">[ROLE_04]</span>
+                  <h3 class="text-xl font-bold text-white mt-0.5">Village Level Entrepreneur</h3>
+                  <p class="text-slate-300 font-mono text-xs sm:text-sm mt-0.5">CSC E-Governance Services India Limited</p>
+                </div>
+                <span class="px-3 py-1 rounded bg-slate-800/80 border border-slate-700 font-mono text-xs text-slate-300">
+                  September 2020 – December 2021
+                </span>
+              </div>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300 font-mono">
+                <li class="flex items-start gap-2"><span class="text-slate-400">&gt;</span><span>Delivered digital e-governance and citizen-centric online services through Common Services Centre operations.</span></li>
+                <li class="flex items-start gap-2"><span class="text-slate-400">&gt;</span><span>Managed local IT service delivery, digital documentation workflows, and public technology assistance.</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TECHNICAL SKILLS (FILTERABLE MODULES) ==================== -->
+    <section id="skills" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 space-y-2">
+          <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+            <span>rahul@kali-sec:~/portfolio$ </span>
+            <span class="typed-section-cmd" data-cmd="ls -la ./technical_skills --filter">ls -la ./technical_skills --filter</span><span class="cursor-blink"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Technical Skills</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verified tools, languages, databases, and operating environments listed on Rahul Maskare's Europass profile.
+          </p>
+        </div>
+
+        <div id="skills-filter-bar" role="tablist" aria-label="Technical Skill Categories" class="flex flex-wrap gap-2 mb-8"></div>
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CERTIFICATIONS GALLERY (VERIFIED ISSUING BODIES ONLY) ==================== -->
+    <section id="certifications" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 space-y-2">
+          <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+            <span>rahul@kali-sec:~/portfolio$ </span>
+            <span class="typed-section-cmd" data-cmd="cat ./credentials/verified_certs.json">cat ./credentials/verified_certs.json</span><span class="cursor-blink"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Certifications</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verified certifications from EC-Council, Oracle, IBM, Asian Development Bank Institute, Ministry of Electronics and Information Technology, SISTMR Australia, and LinkedIn Learning.
+          </p>
+        </div>
+
+        <div id="certs-filter-bar" role="tablist" aria-label="Certification Categories" class="flex flex-wrap gap-2 mb-8"></div>
+        <div id="certs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PROJECTS SHOWCASE (EXACT 2 VERIFIED PROJECTS) ==================== -->
+    <section id="projects" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 space-y-2">
+          <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+            <span>rahul@kali-sec:~/portfolio$ </span>
+            <span class="typed-section-cmd" data-cmd="./inspect_projects.sh --verified">./inspect_projects.sh --verified</span><span class="cursor-blink"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Projects</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verified engineering projects in AI facial recognition and enterprise network infrastructure security operations.
+          </p>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. EDUCATION, VOLUNTEERING & LEADERSHIP ==================== -->
+    <section id="education" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+          <!-- Education Column (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-2">
+              <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+                <span>rahul@kali-sec:~/portfolio$ </span>
+                <span class="typed-section-cmd" data-cmd="cat ./academic_records.log">cat ./academic_records.log</span><span class="cursor-blink"></span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white">Education</h2>
+            </div>
+
+            <div class="space-y-5">
+              <!-- B.Tech CSE -->
+              <div class="term-panel p-6 border-l-4 border-l-[#00ff9d]">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-xs text-[#00ff9d]">[DEGREE_01 // BACHELOR OF TECHNOLOGY]</span>
+                    <h3 class="text-xl font-bold text-white mt-1">B.Tech Computer Science Engineering</h3>
+                    <p class="text-slate-200 font-medium mt-1">NRI Institute of Research and Technology</p>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-0.5">Rajiv Gandhi Proudyogiki Vishwavidyalaya</p>
+                  </div>
+                  <div class="px-4 py-2 rounded-lg bg-[#00ff9d]/10 border border-[#00ff9d]/35 text-right font-mono">
+                    <span class="block text-[10px] text-[#00ff9d]">CGPA</span>
+                    <span class="text-lg font-bold text-white">8.32</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Higher Secondary & High School -->
+              <div class="term-panel p-6 border-l-4 border-l-[#00e5ff]">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-xs text-[#00e5ff]">[ACADEMIC_02 // SECONDARY EDUCATION]</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Higher Secondary Education &amp; High School</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Completed Higher Secondary and High School education</p>
+                  </div>
+                  <div class="px-4 py-2 rounded-lg bg-[#00e5ff]/10 border border-[#00e5ff]/35 text-right font-mono">
+                    <span class="block text-[10px] text-[#00e5ff]">HIGH SCHOOL</span>
+                    <span class="text-lg font-bold text-white">82.3%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volunteering & Leadership Column (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2">
+              <div class="font-mono text-xs sm:text-sm text-[#00e5ff]">
+                <span>rahul@kali-sec:~/portfolio$ </span>
+                <span class="typed-section-cmd" data-cmd="cat ./service_leadership.log">cat ./service_leadership.log</span><span class="cursor-blink"></span>
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white">Volunteering &amp; Leadership</h2>
+            </div>
+
+            <div class="space-y-5">
+              <!-- MP Police Cyber Security Department -->
+              <div class="term-panel p-6 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-[#00ff9d]">[VOLUNTEER_SERVICE]</span>
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-[#00ff9d]"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">MP Police Cyber Security Department</h3>
+                <p class="text-xs font-mono text-[#00e5ff]">Cyber Security Volunteer</p>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Volunteered with the MP Police Cyber Security Department supporting cyber security awareness and digital safety initiatives.
+                </p>
+              </div>
+
+              <!-- Training and Placement Coordinator -->
+              <div class="term-panel p-6 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-[#00e5ff]">[INSTITUTIONAL_LEADERSHIP]</span>
+                  <i data-lucide="users" class="w-5 h-5 text-[#00e5ff]"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Training and Placement Coordinator</h3>
+                <p class="text-xs font-mono text-[#00ff9d]">NRI Institute of Research and Technology</p>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Served as Training and Placement Coordinator at NRI Institute of Research and Technology, coordinating student placement activities and institutional training sessions.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. CONTACT & VERIFIED PROFILE CHANNELS ==================== -->
+    <section id="contact" class="py-16 lg:py-24 relative gsap-reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 space-y-2">
+          <div class="font-mono text-xs sm:text-sm text-[#00ff9d]">
+            <span>rahul@kali-sec:~/portfolio$ </span>
+            <span class="typed-section-cmd" data-cmd="./establish_secure_contact.sh">./establish_secure_contact.sh</span><span class="cursor-blink"></span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">Contact &amp; Verification</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verify credentials directly on Europass or compose a message below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <!-- Left Verified Channels -->
+          <div class="lg:col-span-5 term-panel p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#00ff9d]/10 border border-[#00ff9d]/30 font-mono text-xs text-[#00ff9d]">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span>PRIVACY_NOTICE: NO PII EXPOSED</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Official Profile &amp; Verification</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                In strict adherence to privacy best practices, sensitive personal identifiers (date of birth, passport number, and residential address) are omitted.
+              </p>
+            </div>
+
+            <div class="space-y-3 font-mono text-xs">
+              <a href="https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/rahul-maskare/f87436ec-afce-482b-94ba-5e01ee279b0f?view=html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-lg bg-[#030508] hover:bg-[#091220] border border-slate-800 hover:border-[#00ff9d] transition group">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="badge-check" class="w-5 h-5 text-[#00ff9d]"></i>
+                  <div>
+                    <span class="block text-[10px] text-slate-500">SOURCE_OF_TRUTH</span>
+                    <span class="text-white font-semibold">Official Europass e-Portfolio</span>
+                  </div>
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-[#00ff9d]"></i>
+              </a>
+
+              <button type="button" id="copy-europass-btn" class="w-full flex items-center justify-between p-3.5 rounded-lg bg-[#030508] hover:bg-[#091220] border border-slate-800 hover:border-[#00e5ff] transition cursor-pointer text-left">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="copy" class="w-5 h-5 text-[#00e5ff]"></i>
+                  <div>
+                    <span class="block text-[10px] text-slate-500">CLIPBOARD_EXEC</span>
+                    <span class="text-white font-semibold">Copy Verified Europass URL</span>
+                  </div>
+                </div>
+                <span class="text-[#00e5ff]">[COPY]</span>
+              </button>
+
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Rahul%20Maskare" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-lg bg-[#030508] hover:bg-[#091220] border border-slate-800 hover:border-[#00ff9d] transition group">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="linkedin" class="w-5 h-5 text-[#00e5ff]"></i>
+                  <div>
+                    <span class="block text-[10px] text-slate-500">NETWORK_LOOKUP</span>
+                    <span class="text-white font-semibold">Rahul Maskare on LinkedIn</span>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-[#00ff9d]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Terminal Message Composer -->
+          <div class="lg:col-span-7 term-panel p-6 sm:p-7">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-5 font-mono text-xs">
+              <span class="text-[#00ff9d]">compose_dispatch.sh</span>
+              <span class="text-slate-500">CLIENT-SIDE FORMATTER</span>
+            </div>
+
+            <form id="contact-form" class="space-y-4 font-mono text-xs" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-slate-400 mb-1.5">--sender-name *</label>
+                  <input id="contact-name" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#030508] border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-[#00ff9d]" />
+                </div>
+                <div>
+                  <label for="contact-org" class="block text-slate-400 mb-1.5">--organization</label>
+                  <input id="contact-org" type="text" placeholder="Company / Institution" class="w-full px-3.5 py-2.5 rounded-lg bg-[#030508] border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-[#00ff9d]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block text-slate-400 mb-1.5">--subject *</label>
+                <input id="contact-subject" type="text" required placeholder="Cybersecurity / Network Security Opportunity" class="w-full px-3.5 py-2.5 rounded-lg bg-[#030508] border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-[#00ff9d]" />
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-slate-400 mb-1.5">--payload-body *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Enter your message details..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#030508] border border-slate-800 text-white placeholder-slate-600 focus:outline-none focus:border-[#00ff9d] resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button type="button" id="copy-formatted-msg-btn" class="btn-hacker-outline px-4 py-2.5 text-xs inline-flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="clipboard-copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Formatted Message</span>
+                </button>
+
+                <button type="submit" class="btn-hacker-primary px-5 py-2.5 text-xs inline-flex items-center gap-2 cursor-pointer">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  <span>Open in Email Client</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-[#00ff9d]/20 bg-[#020407] py-8 relative z-10 font-mono text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-[#00ff9d]">rahul@kali-sec:~$</span> &copy; <span id="current-year">2026</span> <strong class="text-white">Rahul Maskare</strong> — Cybersecurity &amp; Network Security Engineer
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/rahul-maskare/f87436ec-afce-482b-94ba-5e01ee279b0f?view=html" target="_blank" rel="noopener noreferrer" class="hover:text-[#00ff9d] transition">[Europass Profile]</a>
+        <a href="#hero" class="text-[#00e5ff] hover:underline">[cd ~]</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING INTERACTIVE CLI DRAWER (> SHELL) ==================== -->
+  <div id="shell-drawer" class="fixed bottom-4 right-4 z-50 w-[92vw] max-w-xl hidden">
+    <div class="term-panel border-[#00ff9d]/50 shadow-[0_0_45px_rgba(0,255,157,0.18)] font-mono text-xs">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-[#050a12] border-b border-[#00ff9d]/25">
+        <span class="text-[#00ff9d] font-semibold">&gt;_ rahul@kali-sec — Quick Interactive Shell</span>
+        <button id="close-drawer-shell-btn" type="button" aria-label="Close Interactive Shell" class="text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="drawer-terminal-output" class="p-4 max-h-60 overflow-y-auto space-y-2 text-slate-300">
+        <div class="text-[#00e5ff]">Interactive Shell Drawer ready. Type <span class="text-[#00ff9d]">help</span> to list verified profile commands.</div>
+      </div>
+      <form id="drawer-terminal-form" class="px-4 py-2.5 bg-[#030508] border-t border-[#00ff9d]/25 flex items-center gap-2">
+        <label for="drawer-terminal-input" class="text-[#00ff9d] font-bold shrink-0">$</label>
+        <input id="drawer-terminal-input" type="text" autocomplete="off" spellcheck="false" placeholder="whoami | trace | gui --clean | experience | skills | certs | clear" class="w-full bg-transparent text-white placeholder-slate-600 focus:outline-none" />
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS (CV SUMMARY, CERT DETAILS, PROJECT ARCHITECTURE) ==================== -->
+
+  <!-- 1. Verified CV Summary Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="term-panel max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative border-[#00ff9d]/40">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-6">
+        <div>
+          <span class="font-mono text-xs text-[#00ff9d]">EUROPASS_VERIFIED_EXPORT</span>
+          <h3 class="text-2xl font-bold text-white">Rahul Maskare — Verified Profile Summary</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" type="button" class="btn-hacker-primary px-4 py-2 text-xs inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button id="close-cv-btn" type="button" aria-label="Close CV Modal" class="p-2 rounded bg-slate-900 text-slate-400 hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="cv-print-area" class="space-y-5 text-slate-200 text-sm">
+        <div class="border-b border-slate-800 pb-4">
+          <h2 class="text-2xl font-bold">Rahul Maskare</h2>
+          <p class="text-[#00e5ff] font-medium">Cybersecurity &amp; Network Security Engineer</p>
+          <p class="text-xs text-slate-400 mt-1">Securing Networks. Protecting Data. Building a Safer Digital World.</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-[#00ff9d] mb-2">Professional Experience</h4>
+          <ul class="space-y-1.5">
+            <li><strong>Digitide Solutions Limited</strong> — Network Engineer, Indian Bank Project (May 2026 – August 2026)</li>
+            <li><strong>Parishram Resources I Pvt. Ltd.</strong> — Network Engineer, Indian Bank Project (May 2025 – April 2026)</li>
+            <li><strong>Primeone Workforce Private Limited</strong> — Software Support Engineer, MP Pollution Control Board (June 2023 – April 2025)</li>
+            <li><strong>CSC E-Governance Services India Limited</strong> — Village Level Entrepreneur (September 2020 – December 2021)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-[#00ff9d] mb-2">Education</h4>
+          <ul class="space-y-1">
+            <li><strong>B.Tech Computer Science Engineering</strong> — NRI Institute of Research and Technology, Rajiv Gandhi Proudyogiki Vishwavidyalaya (CGPA: 8.32)</li>
+            <li><strong>Higher Secondary Education &amp; High School</strong> (High School: 82.3%)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-[#00ff9d] mb-2">Technical Skills</h4>
+          <p>Network Security, Vulnerability Scanning, Kali Linux, Python, JavaScript, Node.js, MySQL, Oracle Database, Windows, Android Studio, Raspberry Pi.</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-[#00ff9d] mb-2">Certifications &amp; Volunteering</h4>
+          <p>Certifications from EC-Council, Oracle, IBM, Asian Development Bank Institute, Ministry of Electronics and Information Technology, SISTMR Australia, and LinkedIn Learning. Cyber Security Volunteer at MP Police Cyber Security Department; Training and Placement Coordinator at NRI Institute of Research and Technology.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Certification Modal -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="term-panel max-w-lg w-full p-6 sm:p-7 relative border-[#00ff9d]/40">
+      <button id="close-cert-modal" type="button" aria-label="Close Certification Details" class="absolute top-4 right-4 p-2 rounded bg-slate-900 text-slate-400 hover:text-white cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="cert-modal-content" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 3. Project Architecture Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="term-panel max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative border-[#00ff9d]/40">
+      <button id="close-project-modal" type="button" aria-label="Close Project Details" class="absolute top-4 right-4 p-2 rounded bg-slate-900 text-slate-400 hover:text-white cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="project-modal-content" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIFIED DATA, TERMINAL ENGINE, INTRUSION TRACE & THREE.JS ==================== -->
+  <script>
+    const VERIFIED_DATA = {
+      europassUrl: "https://europa.eu/europass/eportfolio/api/eprofile/shared-profile/rahul-maskare/f87436ec-afce-482b-94ba-5e01ee279b0f?view=html",
+
+      skills: [
+        { name: "Network Security", category: "Network Security", icon: "shield", desc: "Protecting enterprise and banking network infrastructure, connectivity reliability, and security compliance." },
+        { name: "Vulnerability Scanning", category: "Cybersecurity", icon: "scan-line", desc: "Identifying configuration weaknesses and verifying baseline security posture across systems and networks." },
+        { name: "Kali Linux", category: "Operating Systems", icon: "terminal", desc: "Security auditing Linux distribution used for network diagnostics, vulnerability scanning, and security testing." },
+        { name: "Python", category: "Programming", icon: "code-2", desc: "Used for AI facial recognition pipelines, computer vision workflows, and technical scripting." },
+        { name: "JavaScript", category: "Programming", icon: "file-code", desc: "Building interactive web interfaces, client-side logic, and application workflows." },
+        { name: "Node.js", category: "Software Development", icon: "cpu", desc: "Server-side JavaScript runtime for backend utilities and application services." },
+        { name: "MySQL", category: "Database Management", icon: "database", desc: "Relational database schema design, SQL querying, and structured record management." },
+        { name: "Oracle Database", category: "Database Management", icon: "hard-drive", desc: "Enterprise relational database concepts and database-backed application troubleshooting." },
+        { name: "Windows", category: "Operating Systems", icon: "monitor", desc: "Endpoint system administration, troubleshooting, and institutional user support." },
+        { name: "Android Studio", category: "Software Development", icon: "smartphone", desc: "Android mobile application development, UI layout building, and debugging." },
+        { name: "Raspberry Pi", category: "Infrastructure", icon: "circuit-board", desc: "Embedded Linux hardware prototyping, networking utilities, and edge computing setups." }
+      ],
+
+      certifications: [
+        {
+          id: "cert-eccouncil",
+          issuer: "EC-Council",
+          domain: "Cybersecurity & Ethical Hacking",
+          summary: "Verified certification from EC-Council covering ethical hacking fundamentals, threat awareness, and defensive security methodologies."
+        },
+        {
+          id: "cert-oracle",
+          issuer: "Oracle",
+          domain: "Database & Cloud Infrastructure",
+          summary: "Verified certification from Oracle covering relational database architecture, SQL fundamentals, and cloud infrastructure concepts."
+        },
+        {
+          id: "cert-ibm",
+          issuer: "IBM",
+          domain: "Cybersecurity & Enterprise Technology",
+          summary: "Verified certification from IBM covering enterprise cybersecurity fundamentals, security operations, and modern IT systems."
+        },
+        {
+          id: "cert-adbi",
+          issuer: "Asian Development Bank Institute",
+          domain: "Digital Governance & Policy",
+          summary: "Verified certification from Asian Development Bank Institute covering digital governance frameworks and institutional digital transformation."
+        },
+        {
+          id: "cert-meity",
+          issuer: "Ministry of Electronics and Information Technology",
+          domain: "Cybersecurity & Digital India",
+          summary: "Verified certification from Ministry of Electronics and Information Technology covering national digital infrastructure awareness and cyber hygiene."
+        },
+        {
+          id: "cert-sistmr",
+          issuer: "SISTMR Australia",
+          domain: "Information Security",
+          summary: "Verified certification from SISTMR Australia covering applied cybersecurity and information security practices."
+        },
+        {
+          id: "cert-linkedin",
+          issuer: "LinkedIn Learning",
+          domain: "Network Security & IT Foundations",
+          summary: "Verified certifications from LinkedIn Learning covering network security fundamentals and IT infrastructure administration."
+        }
+      ],
+
+      projects: [
+        {
+          id: "proj-ai-face",
+          codeName: "PROJECT_01 // AI_COMPUTER_VISION",
+          title: "Finding Missing Persons Using AI Face Recognition",
+          description: "AI-powered facial recognition system designed to assist in identifying and locating missing persons by matching facial features against reference records.",
+          tags: ["Python", "AI Face Recognition", "Computer Vision", "Software Development"],
+          architecture: [
+            "Facial detection and feature extraction workflow implemented using Python computer vision libraries.",
+            "Structured storage of reference facial encodings and metadata for systematic comparison.",
+            "Query matching pipeline designed to assist authorized personnel in reviewing candidate records."
+          ]
+        },
+        {
+          id: "proj-netsec-ops",
+          codeName: "PROJECT_02 // ENTERPRISE_NETSEC",
+          title: "Network Infrastructure and Security Operations",
+          description: "Enterprise network infrastructure administration, connectivity monitoring, and security operations supporting banking and institutional environments.",
+          tags: ["Network Security", "Network Monitoring", "Vulnerability Assessment", "Routing & Switching"],
+          architecture: [
+            "Continuous monitoring of branch and institutional network connectivity, routing/switching paths, and link health.",
+            "Structured fault isolation, incident escalation, and coordinated resolution to maintain network reliability.",
+            "Security compliance alignment and vulnerability assessment practices across operational network environments."
+          ]
+        }
+      ]
+    };
+
+    // Global hook for Live 3D Intrusion Trace
+    let trigger3DIntrusionSimulation = null;
+    let isRecruiterView = false;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      startSessionUptime();
+      initBootSequence();
+      initMatrixRain();
+      initInteractiveTerminals();
+      initRecruiterViewToggle();
+      initSectionCommandTypers();
+      renderSkills();
+      renderCertifications();
+      renderProjects();
+      initModalsAndContact();
+      initScrollProgress();
+      init3DNetworkVisualizer();
+      initGSAPScrollAnimations();
+      initTiltCards();
+
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // ==================== TOAST NOTIFICATION ====================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const borderCol = type === "error" ? "border-rose-500/60 text-rose-300" : "border-[#00ff9d]/60 text-[#00ff9d]";
+      el.className = `pointer-events-auto bg-[#070d17]/95 backdrop-blur-xl px-4 py-2.5 rounded-lg border ${borderCol} font-mono text-xs shadow-2xl transition-all duration-300 opacity-0 translate-y-2`;
+      el.textContent = `> ${msg}`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
+      setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // ==================== SESSION UPTIME CLOCK ====================
+    function startSessionUptime() {
+      const start = Date.now();
+      const el = document.getElementById("session-uptime");
+      setInterval(() => {
+        const diff = Math.floor((Date.now() - start) / 1000);
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    // ==================== CLEAN RECRUITER VIEW TOGGLE (gui --clean) ====================
+    function setRecruiterView(enable) {
+      isRecruiterView = enable;
+      const body = document.body;
+      const label = document.getElementById("recruiter-toggle-label");
+      const banner = document.getElementById("recruiter-quick-banner");
+
+      if (isRecruiterView) {
+        body.classList.add("recruiter-view");
+        label.textContent = "[ HACKER TERMINAL ]";
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+        showToast("Switched to Clean Recruiter View (High-Contrast Executive Mode).", "info");
+      } else {
+        body.classList.remove("recruiter-view");
+        label.textContent = "[ CLEAN RECRUITER VIEW ]";
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+        showToast("Restored 3D Hacker Terminal Mode.", "info");
+      }
+    }
+
+    function initRecruiterViewToggle() {
+      document.getElementById("toggle-recruiter-view-btn").addEventListener("click", () => {
+        setRecruiterView(!isRecruiterView);
+      });
+      document.getElementById("exit-recruiter-banner-btn").addEventListener("click", () => {
+        setRecruiterView(false);
+      });
+    }
+
+    // ==================== 1. TERMINAL BOOT SEQUENCE & AUTO-TYPING SCRIPT ====================
+    function initBootSequence() {
+      const overlay = document.getElementById("boot-overlay");
+      const logContainer = document.getElementById("boot-log-lines");
+      const typedCmdEl = document.getElementById("boot-typed-cmd");
+      const progressBar = document.getElementById("boot-progress-bar");
+      const percentEl = document.getElementById("boot-percent");
+      const statusLabel = document.getElementById("boot-status-label");
+      const skipBtn = document.getElementById("skip-boot-btn");
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let bootFinished = false;
+
+      function completeBoot() {
+        if (bootFinished) return;
+        bootFinished = true;
+        overlay.style.opacity = "0";
+        overlay.style.transition = "opacity 0.35s ease";
+        setTimeout(() => {
+          overlay.style.display = "none";
+          runHeroAutoScript();
+        }, 350);
+      }
+
+      if (prefersReducedMotion) {
+        overlay.style.display = "none";
+        runHeroAutoScript(true);
+        return;
+      }
+
+      skipBtn.addEventListener("click", completeBoot);
+      document.addEventListener("keydown", function onBootKey(e) {
+        if (!bootFinished && (e.key === "Enter" || e.key === "Escape")) {
+          document.removeEventListener("keydown", onBootKey);
+          completeBoot();
+        }
+      });
+
+      const bootSteps = [
+        { text: "[  OK  ] Initializing rahul-sec kernel v6.1.0-netsec...", color: "text-[#00ff9d]", pct: 22 },
+        { text: "[  OK  ] Mounting verified Europass profile volume (read-only)...", color: "text-[#00e5ff]", pct: 48 },
+        { text: "[  OK  ] Redacting sensitive PII attributes (DOB, Passport, Address)...", color: "text-amber-400", pct: 72 },
+        { text: "[  OK  ] Starting Three.js 3D cyber-network topology & IDS visualizer...", color: "text-[#00ff9d]", pct: 90 }
+      ];
+
+      let stepIdx = 0;
+      const stepInterval = setInterval(() => {
+        if (bootFinished) {
+          clearInterval(stepInterval);
+          return;
+        }
+        if (stepIdx < bootSteps.length) {
+          const step = bootSteps[stepIdx];
+          const line = document.createElement("div");
+          line.className = step.color;
+          line.textContent = step.text;
+          logContainer.appendChild(line);
+
+          progressBar.style.width = `${step.pct}%`;
+          percentEl.textContent = `${step.pct}%`;
+          statusLabel.textContent = step.text.replace(/\[\s*OK\s*\]\s*/, "");
+          stepIdx++;
+        } else {
+          clearInterval(stepInterval);
+          const cmd = './load_profile.sh --target="Rahul Maskare" --verified-only';
+          let charIdx = 0;
+          const typeInterval = setInterval(() => {
+            if (bootFinished) {
+              clearInterval(typeInterval);
+              return;
+            }
+            if (charIdx < cmd.length) {
+              typedCmdEl.textContent += cmd[charIdx];
+              charIdx++;
+            } else {
+              clearInterval(typeInterval);
+              progressBar.style.width = "100%";
+              percentEl.textContent = "100%";
+              statusLabel.textContent = "Profile verified. Launching command center...";
+              setTimeout(completeBoot, 420);
+            }
+          }, 20);
+        }
+      }, 260);
+    }
+
+    // ==================== HERO LIVE AUTO-TYPING SCRIPT ====================
+    function runHeroAutoScript(instant = false) {
+      const output = document.getElementById("hero-terminal-output");
+      if (!output) return;
+      output.innerHTML = "";
+
+      const scriptLines = [
+        { type: "cmd", text: "whoami" },
+        { type: "out", text: "Rahul Maskare — Cybersecurity & Network Security Engineer" },
+        { type: "cmd", text: "cat /etc/mission.txt" },
+        { type: "out", text: "Securing Networks. Protecting Data. Building a Safer Digital World." },
+        { type: "cmd", text: "./verify_europass_records.sh" },
+        { type: "ok", text: "[VERIFIED] 4 Experience Roles | 11 Technical Skills | 7 Certification Bodies | 2 Projects" },
+        { type: "info", text: "Type 'help', run './trace_intrusion.sh' for live 3D SOC defense, or 'gui --clean' for Recruiter View." }
+      ];
+
+      if (instant) {
+        scriptLines.forEach((item) => appendTerminalLine(output, item));
+        return;
+      }
+
+      let idx = 0;
+      function nextLine() {
+        if (idx >= scriptLines.length) return;
+        const item = scriptLines[idx++];
+        if (item.type === "cmd") {
+          const row = document.createElement("div");
+          row.innerHTML = `<span class="text-[#00ff9d] font-semibold">rahul@kali-sec:~$</span> <span class="text-white"></span>`;
+          output.appendChild(row);
+          const span = row.querySelector("span:last-child");
+          let c = 0;
+          const t = setInterval(() => {
+            if (c < item.text.length) {
+              span.textContent += item.text[c++];
+              output.scrollTop = output.scrollHeight;
+            } else {
+              clearInterval(t);
+              setTimeout(nextLine, 130);
+            }
+          }, 18);
+        } else {
+          appendTerminalLine(output, item);
+          output.scrollTop = output.scrollHeight;
+          setTimeout(nextLine, 170);
+        }
+      }
+      nextLine();
+    }
+
+    function appendTerminalLine(container, item) {
+      const div = document.createElement("div");
+      if (item.type === "cmd") {
+        div.innerHTML = `<span class="text-[#00ff9d] font-semibold">rahul@kali-sec:~$</span> <span class="text-white">${escapeHtml(item.text)}</span>`;
+      } else if (item.type === "ok") {
+        div.className = "text-[#00ff9d]";
+        div.textContent = item.text;
+      } else if (item.type === "alert") {
+        div.className = "text-rose-400 font-semibold";
+        div.textContent = item.text;
+      } else if (item.type === "info") {
+        div.className = "text-[#00e5ff]";
+        div.textContent = item.text;
+      } else {
+        div.className = "text-slate-300";
+        div.textContent = item.text;
+      }
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+    }
+
+    // ==================== INTERACTIVE CLI COMMAND HANDLER ====================
+    let matrixEnabled = true;
+    let accentTheme = "phosphor";
+
+    function executeShellCommand(rawCmd, targetOutputEl) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+
+      appendTerminalLine(targetOutputEl, { type: "cmd", text: cmd });
+      const lower = cmd.toLowerCase();
+
+      if (lower === "clear") {
+        targetOutputEl.innerHTML = "";
+        return;
+      }
+
+      if (lower === "trace" || lower === "./trace_intrusion.sh") {
+        if (typeof trigger3DIntrusionSimulation === "function") {
+          trigger3DIntrusionSimulation(targetOutputEl);
+        }
+        return;
+      }
+
+      if (lower === "gui --clean" || lower === "recruiter") {
+        setRecruiterView(!isRecruiterView);
+        appendTerminalLine(targetOutputEl, {
+          type: "ok",
+          text: `[MODE] Switched display mode to: ${isRecruiterView ? "CLEAN RECRUITER VIEW" : "HACKER TERMINAL"}`
+        });
+        return;
+      }
+
+      const reply = document.createElement("div");
+      reply.className = "text-slate-300 space-y-1 pl-2 border-l border-[#00ff9d]/30";
+
+      if (lower === "help") {
+        reply.innerHTML = `
+          <div class="text-[#00ff9d] font-semibold">Available Verified Profile Commands:</div>
+          <div><span class="text-[#00e5ff]">whoami</span> — Identity, title &amp; mission statement</div>
+          <div><span class="text-[#00e5ff]">cat experience.log</span> — View all 4 verified career roles</div>
+          <div><span class="text-[#00e5ff]">ls -la ./skills</span> — List verified technical skills</div>
+          <div><span class="text-[#00e5ff]">cat certs.json</span> — List verified certification issuing organizations</div>
+          <div><span class="text-[#00e5ff]">./run_project.sh</span> — Inspect verified AI &amp; Network Security projects</div>
+          <div><span class="text-rose-400">./trace_intrusion.sh</span> (or <span class="text-rose-400">trace</span>) — Trigger live 3D anomaly packet &amp; ACL firewall defense</div>
+          <div><span class="text-[#00e5ff]">gui --clean</span> — Toggle Clean Recruiter View (Executive Light Mode)</div>
+          <div><span class="text-[#00e5ff]">education</span> — Academic qualifications (B.Tech CSE 8.32 CGPA, High School 82.3%)</div>
+          <div><span class="text-[#00e5ff]">volunteering</span> — MP Police Cyber Security Dept &amp; T&amp;P Coordinator</div>
+          <div><span class="text-[#00e5ff]">contact</span> — Verified Europass link &amp; contact jump</div>
+          <div><span class="text-[#00e5ff]">matrix</span> | <span class="text-[#00e5ff]">theme</span> | <span class="text-[#00e5ff]">clear</span> — Visual &amp; terminal utilities</div>
+        `;
+      } else if (lower === "whoami") {
+        reply.innerHTML = `
+          <div class="text-white font-semibold">Rahul Maskare — Cybersecurity &amp; Network Security Engineer</div>
+          <div class="text-[#00ff9d]">Tagline: Securing Networks. Protecting Data. Building a Safer Digital World.</div>
+          <div class="text-slate-400">Domains: Cybersecurity, Network Engineering, Banking Infrastructure, Network Monitoring, Software Support, Vulnerability Assessment, Information Security.</div>
+        `;
+      } else if (lower === "cat experience.log" || lower === "experience") {
+        reply.innerHTML = `
+          <div class="text-[#00ff9d]">[1] Digitide Solutions Limited — Network Engineer, Indian Bank Project (May 2026 – August 2026)</div>
+          <div class="text-[#00e5ff]">[2] Parishram Resources I Pvt. Ltd. — Network Engineer, Indian Bank Project (May 2025 – April 2026)</div>
+          <div class="text-[#00ff9d]">[3] Primeone Workforce Private Limited — Software Support Engineer, MP Pollution Control Board (June 2023 – April 2025)</div>
+          <div class="text-slate-300">[4] CSC E-Governance Services India Limited — Village Level Entrepreneur (September 2020 – December 2021)</div>
+        `;
+      } else if (lower === "ls -la ./skills" || lower === "skills") {
+        reply.innerHTML = `
+          <div class="text-[#00e5ff]">drwxr-xr-x rahul netsec ./technical_skills</div>
+          <div>Network Security, Vulnerability Scanning, Kali Linux, Python, JavaScript, Node.js, MySQL, Oracle Database, Windows, Android Studio, Raspberry Pi</div>
+        `;
+      } else if (lower === "cat certs.json" || lower === "certs") {
+        reply.innerHTML = `
+          <div class="text-[#00ff9d]">Verified Issuing Organizations:</div>
+          <div>EC-Council | Oracle | IBM | Asian Development Bank Institute | Ministry of Electronics and Information Technology | SISTMR Australia | LinkedIn Learning</div>
+        `;
+      } else if (lower === "./run_project.sh" || lower === "projects") {
+        reply.innerHTML = `
+          <div class="text-[#00ff9d]">[PROJECT_01] Finding Missing Persons Using AI Face Recognition</div>
+          <div class="text-[#00e5ff]">[PROJECT_02] Network Infrastructure and Security Operations</div>
+        `;
+      } else if (lower === "education") {
+        reply.innerHTML = `
+          <div><strong class="text-white">B.Tech Computer Science Engineering</strong> — NRI Institute of Research and Technology, Rajiv Gandhi Proudyogiki Vishwavidyalaya (CGPA: <span class="text-[#00ff9d]">8.32</span>)</div>
+          <div><strong class="text-white">Higher Secondary Education &amp; High School</strong> — High School: <span class="text-[#00e5ff]">82.3%</span></div>
+        `;
+      } else if (lower === "volunteering") {
+        reply.innerHTML = `
+          <div>• <strong class="text-white">MP Police Cyber Security Department</strong> — Cyber Security Volunteer</div>
+          <div>• <strong class="text-white">NRI Institute of Research and Technology</strong> — Training and Placement Coordinator</div>
+        `;
+      } else if (lower === "contact") {
+        reply.innerHTML = `
+          <div>Verified Europass Profile: <a href="${VERIFIED_DATA.europassUrl}" target="_blank" rel="noopener noreferrer" class="text-[#00ff9d] underline">Open Official Europass Link ↗</a></div>
+          <div>Scrolling to #contact section...</div>
+        `;
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      } else if (lower === "matrix") {
+        matrixEnabled = !matrixEnabled;
+        document.getElementById("matrix-bg-canvas").style.opacity = matrixEnabled ? "0.15" : "0";
+        reply.textContent = `Matrix background stream: ${matrixEnabled ? "ENABLED" : "DISABLED"}`;
+      } else if (lower === "theme") {
+        accentTheme = accentTheme === "phosphor" ? "cyan" : "phosphor";
+        document.documentElement.style.setProperty("--phosphor", accentTheme === "phosphor" ? "#00ff9d" : "#00e5ff");
+        reply.textContent = `Terminal primary glow shifted to: ${accentTheme.toUpperCase()}`;
+      } else {
+        reply.innerHTML = `<span class="text-rose-400">bash: ${escapeHtml(cmd)}: command not found.</span> Type <span class="text-[#00ff9d]">help</span> for verified commands.`;
+      }
+
+      targetOutputEl.appendChild(reply);
+      targetOutputEl.scrollTop = targetOutputEl.scrollHeight;
+    }
+
+    function initInteractiveTerminals() {
+      const heroForm = document.getElementById("hero-terminal-form");
+      const heroInput = document.getElementById("hero-terminal-input");
+      const heroOutput = document.getElementById("hero-terminal-output");
+
+      heroForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        executeShellCommand(heroInput.value, heroOutput);
+        heroInput.value = "";
+      });
+
+      document.querySelectorAll(".quick-cmd-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          executeShellCommand(btn.dataset.cmd, heroOutput);
+        });
+      });
+
+      document.getElementById("trigger-intrusion-btn").addEventListener("click", () => {
+        executeShellCommand("./trace_intrusion.sh", heroOutput);
+      });
+
+      const drawer = document.getElementById("shell-drawer");
+      const drawerInput = document.getElementById("drawer-terminal-input");
+      const drawerOutput = document.getElementById("drawer-terminal-output");
+
+      document.getElementById("toggle-drawer-shell-btn").addEventListener("click", () => {
+        drawer.classList.toggle("hidden");
+        if (!drawer.classList.contains("hidden")) drawerInput.focus();
+      });
+
+      document.getElementById("close-drawer-shell-btn").addEventListener("click", () => {
+        drawer.classList.add("hidden");
+      });
+
+      document.getElementById("drawer-terminal-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        executeShellCommand(drawerInput.value, drawerOutput);
+        drawerInput.value = "";
+      });
+    }
+
+    // ==================== INTERSECTION-TRIGGERED LIVE TYPING HEADERS ====================
+    function initSectionCommandTypers() {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !entry.target.dataset.typed) {
+              entry.target.dataset.typed = "true";
+              const fullText = entry.target.dataset.cmd || entry.target.textContent;
+              entry.target.textContent = "";
+              let i = 0;
+              const timer = setInterval(() => {
+                if (i < fullText.length) {
+                  entry.target.textContent += fullText[i++];
+                } else {
+                  clearInterval(timer);
+                }
+              }, 24);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+
+      document.querySelectorAll(".typed-section-cmd").forEach((el) => observer.observe(el));
+    }
+
+    // ==================== SUBTLE MATRIX / HEX BACKGROUND CANVAS ====================
+    function initMatrixRain() {
+      const canvas = document.getElementById("matrix-bg-canvas");
+      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      const chars = "01ABCDEF<>/{}[]$#@";
+      const fontSize = 14;
+      let columns = Math.floor(width / fontSize);
+      let drops = Array(columns).fill(1);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        columns = Math.floor(width / fontSize);
+        drops = Array(columns).fill(1);
+      });
+
+      setInterval(() => {
+        if (!matrixEnabled || isRecruiterView) return;
+        ctx.fillStyle = "rgba(3, 5, 8, 0.08)";
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = "#00ff9d";
+        ctx.font = `${fontSize}px JetBrains Mono, monospace`;
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+          if (drops[i] * fontSize > height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }, 55);
+    }
+
+    // ==================== THREE.JS 3D CYBER-NETWORK & LIVE INTRUSION TRACE ====================
+    function init3DNetworkVisualizer() {
+      const container = document.getElementById("hero-3d-canvas");
+      if (!container || !window.THREE) return;
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(0, 0.8, 13.5);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const assembly = new THREE.Group();
+      scene.add(assembly);
+
+      // Geodesic Network Globe
+      const globeMat = new THREE.MeshBasicMaterial({ color: 0x00ff9d, wireframe: true, transparent: true, opacity: 0.3 });
+      const globe = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4, 2), globeMat);
+      assembly.add(globe);
+
+      // Inner Encrypted Core
+      const innerCoreMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true, transparent: true, opacity: 0.65 });
+      const innerCore = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 1), innerCoreMat);
+      assembly.add(innerCore);
+
+      // Orbital Firewall Rings
+      const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x00ff9d, transparent: true, opacity: 0.72 });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.032, 16, 96), ring1Mat);
+      ring1.rotation.x = Math.PI / 2.4;
+      assembly.add(ring1);
+
+      const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.52 });
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.0, 0.025, 16, 96), ring2Mat);
+      ring2.rotation.y = Math.PI / 3;
+      assembly.add(ring2);
+
+      // Perimeter Topology Nodes
+      const nodePositions = [
+        new THREE.Vector3(-4.2, 2.2, 1.2),
+        new THREE.Vector3(4.3, 2.0, -1.2),
+        new THREE.Vector3(-3.9, -2.2, -1.3),
+        new THREE.Vector3(4.0, -2.3, 1.3),
+        new THREE.Vector3(0, 4.1, -0.9),
+        new THREE.Vector3(0, -4.0, 1.0)
+      ];
+
+      const perimeterNodes = [];
+      nodePositions.forEach((pos) => {
+        const nodeMat = new THREE.MeshBasicMaterial({ color: 0x00ff9d, wireframe: true });
+        const node = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), nodeMat);
+        node.position.copy(pos);
+        assembly.add(node);
+        perimeterNodes.push(node);
+
+        const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), pos]);
+        assembly.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.28 })));
+      });
+
+      // Normal Encrypted Packets
+      const packets = [];
+      const pktGeo = new THREE.SphereGeometry(0.095, 8, 8);
+      for (let i = 0; i < 16; i++) {
+        const pkt = new THREE.Mesh(
+          pktGeo,
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x00ff9d : 0x00e5ff })
+        );
+        pkt.userData = {
+          end: nodePositions[i % nodePositions.length].clone(),
+          t: Math.random(),
+          speed: 0.007 + Math.random() * 0.008
+        };
+        assembly.add(pkt);
+        packets.push(pkt);
+      }
+
+      // Rogue Intrusion Anomaly Packets (Hidden until ./trace_intrusion.sh)
+      const intrusionPackets = [];
+      const rogueGeo = new THREE.SphereGeometry(0.16, 10, 10);
+      for (let i = 0; i < 8; i++) {
+        const rogue = new THREE.Mesh(rogueGeo, new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+        rogue.visible = false;
+        assembly.add(rogue);
+        intrusionPackets.push(rogue);
+      }
+
+      let intrusionActive = false;
+
+      // Global Trigger for Live 3D Intrusion Trace & ACL Mitigation
+      trigger3DIntrusionSimulation = function (outputEl) {
+        const telemetryHeader = document.getElementById("telemetry-status-text");
+        const nodeTelemetry = document.getElementById("3d-node-telemetry");
+
+        if (intrusionActive) {
+          appendTerminalLine(outputEl, { type: "info", text: "[IDS] Intrusion trace already in progress on Node #02..." });
+          return;
+        }
+
+        intrusionActive = true;
+        const targetNodeIdx = 1; // Top-right perimeter node
+        const targetPos = nodePositions[targetNodeIdx].clone();
+        const originPos = new THREE.Vector3(7.2, 4.4, 3.2);
+
+        telemetryHeader.innerHTML = `<span class="text-rose-400 font-bold">IDS_ALERT: ANOMALY DETECTED</span>`;
+        nodeTelemetry.innerHTML = `PERIMETER_STATE: <strong class="text-rose-400">PORT_SWEEP_TRACE</strong>`;
+
+        ring1Mat.color.setHex(0xf43f5e);
+        perimeterNodes[targetNodeIdx].material.color.setHex(0xf43f5e);
+        perimeterNodes[targetNodeIdx].scale.set(1.5, 1.5, 1.5);
+
+        intrusionPackets.forEach((p, idx) => {
+          p.visible = true;
+          p.userData = {
+            start: originPos.clone().add(new THREE.Vector3((idx % 3) * 0.35, (idx % 2) * 0.35, 0)),
+            end: targetPos,
+            t: idx * 0.11,
+            speed: 0.022
+          };
+        });
+
+        appendTerminalLine(outputEl, {
+          type: "alert",
+          text: "[ALERT] Unsolicited TCP SYN port sweep detected targeting Perimeter Node #02 (External Vector)..."
+        });
+
+        setTimeout(() => {
+          appendTerminalLine(outputEl, {
+            type: "info",
+            text: "[SOC-ACL] Isolating anomalous flow -> Applying ACL deny rule on ingress interface..."
+          });
+          ring1Mat.color.setHex(0xf59e0b);
+        }, 1200);
+
+        setTimeout(() => {
+          intrusionPackets.forEach((p) => (p.visible = false));
+          ring1Mat.color.setHex(0x00ff9d);
+          perimeterNodes[targetNodeIdx].material.color.setHex(0x00ff9d);
+          perimeterNodes[targetNodeIdx].scale.set(1, 1, 1);
+
+          telemetryHeader.textContent = "SOC_PERIMETER: PROTECTED";
+          nodeTelemetry.innerHTML = `PERIMETER_STATE: <strong class="text-[#00ff9d]">ACL_MITIGATED</strong>`;
+
+          appendTerminalLine(outputEl, {
+            type: "ok",
+            text: "[MITIGATED] Anomalous packets dropped via firewall ACL. Node #02 quarantined & perimeter integrity restored."
+          });
+          intrusionActive = false;
+        }, 2800);
+      };
+
+      let mode = "core";
+      let targetZ = 13.5;
+      document.querySelectorAll(".scene-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".scene-mode-btn").forEach((b) => {
+            b.classList.remove("active", "bg-[#00ff9d]/15", "text-[#00ff9d]", "border-[#00ff9d]/40");
+            b.classList.add("text-slate-400", "border-transparent");
+          });
+          btn.classList.add("active", "bg-[#00ff9d]/15", "text-[#00ff9d]", "border-[#00ff9d]/40");
+          btn.classList.remove("text-slate-400", "border-transparent");
+
+          mode = btn.dataset.mode;
+          if (mode === "core") {
+            targetZ = 13.5;
+            globeMat.opacity = 0.3;
+            ring1Mat.opacity = 0.72;
+          } else if (mode === "packets") {
+            targetZ = 15.2;
+            globeMat.opacity = 0.18;
+            packets.forEach((p) => (p.userData.speed = 0.016));
+          } else if (mode === "firewall") {
+            targetZ = 12.0;
+            ring1Mat.opacity = 0.95;
+            ring2Mat.opacity = 0.9;
+          }
+        });
+      });
+
+      let mouseX = 0;
+      let mouseY = 0;
+      container.addEventListener("mousemove", (e) => {
+        if (prefersReducedMotion) return;
+        const rect = container.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouseY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      });
+
+      window.addEventListener("resize", () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!prefersReducedMotion) {
+          globe.rotation.y += 0.0035;
+          innerCore.rotation.y -= 0.0065;
+          ring1.rotation.z += intrusionActive ? 0.025 : mode === "firewall" ? 0.016 : 0.005;
+          ring2.rotation.x -= mode === "firewall" ? 0.014 : 0.004;
+
+          packets.forEach((p) => {
+            p.userData.t += p.userData.speed;
+            if (p.userData.t >= 1) p.userData.t = 0;
+            p.position.lerpVectors(new THREE.Vector3(0, 0, 0), p.userData.end, p.userData.t);
+          });
+
+          if (intrusionActive) {
+            intrusionPackets.forEach((p) => {
+              if (!p.visible) return;
+              p.userData.t += p.userData.speed;
+              if (p.userData.t >= 1) p.userData.t = 0;
+              p.position.lerpVectors(p.userData.start, p.userData.end, p.userData.t);
+            });
+          }
+
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+          assembly.rotation.y += (mouseX * 0.55 - assembly.rotation.y) * 0.05;
+          assembly.rotation.x += (mouseY * 0.35 - assembly.rotation.x) * 0.05;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==================== GSAP SCROLL REVEALS ====================
+    function initGSAPScrollAnimations() {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll(".gsap-reveal").forEach((sec) => {
+        gsap.from(sec, {
+          opacity: 0,
+          y: 26,
+          duration: 0.7,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 86%",
+            once: true
+          }
+        });
+      });
+    }
+
+    // ==================== 3D TILT & SPECULAR CURSOR CARDS ====================
+    function initTiltCards() {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll(".term-panel").forEach((card) => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = "true";
+
+        card.addEventListener("mousemove", (e) => {
+          if (isRecruiterView) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", `${x}px`);
+          card.style.setProperty("--mouse-y", `${y}px`);
+
+          if (!prefersReducedMotion) {
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const rotX = ((y - cy) / cy) * -3.5;
+            const rotY = ((x - cx) / cx) * 3.5;
+            card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+          }
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+        });
+      });
+    }
+
+    // ==================== RENDER TECHNICAL SKILLS ====================
+    function renderSkills(activeCat = "All") {
+      const categories = [
+        "All",
+        "Cybersecurity",
+        "Network Security",
+        "Programming",
+        "Database Management",
+        "Operating Systems",
+        "Software Development",
+        "Infrastructure"
+      ];
+
+      const bar = document.getElementById("skills-filter-bar");
+      bar.innerHTML = categories.map((cat) => {
+        const active = cat === activeCat;
+        return `
+          <button
+            role="tab"
+            type="button"
+            aria-selected="${active}"
+            onclick="renderSkills('${cat}')"
+            class="px-3 py-1.5 rounded font-mono text-xs transition cursor-pointer ${
+              active
+                ? "bg-[#00ff9d]/15 text-[#00ff9d] border border-[#00ff9d]/50 font-semibold"
+                : "bg-[#070d17] text-slate-400 border border-slate-800 hover:border-slate-600 hover:text-white"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      const filtered = activeCat === "All"
+        ? VERIFIED_DATA.skills
+        : VERIFIED_DATA.skills.filter((s) => s.category === activeCat);
+
+      const grid = document.getElementById("skills-grid");
+      grid.innerHTML = filtered.map((s) => `
+        <div class="term-panel p-5 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-9 h-9 rounded-lg bg-[#00ff9d]/10 border border-[#00ff9d]/30 flex items-center justify-center text-[#00ff9d]">
+              <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+            </div>
+            <span class="font-mono text-[10px] text-[#00e5ff] uppercase">${s.category}</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">${s.name}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-slate-500">EUROPASS_LISTED</span>
+            <span class="text-[#00ff9d]">[VERIFIED]</span>
+          </div>
+        </div>
+      `).join("");
+
+      if (window.lucide) lucide.createIcons();
+      initTiltCards();
+    }
+
+    // ==================== RENDER CERTIFICATIONS GALLERY ====================
+    function renderCertifications(activeDomain = "All") {
+      const domains = [
+        "All",
+        "Cybersecurity & Ethical Hacking",
+        "Database & Cloud Infrastructure",
+        "Cybersecurity & Enterprise Technology",
+        "Digital Governance & Policy",
+        "Cybersecurity & Digital India",
+        "Information Security",
+        "Network Security & IT Foundations"
+      ];
+
+      const bar = document.getElementById("certs-filter-bar");
+      bar.innerHTML = domains.map((dom) => {
+        const active = dom === activeDomain;
+        return `
+          <button
+            role="tab"
+            type="button"
+            aria-selected="${active}"
+            onclick="renderCertifications('${dom}')"
+            class="px-3 py-1.5 rounded font-mono text-xs transition cursor-pointer ${
+              active
+                ? "bg-[#00ff9d]/15 text-[#00ff9d] border border-[#00ff9d]/50 font-semibold"
+                : "bg-[#070d17] text-slate-400 border border-slate-800 hover:border-slate-600 hover:text-white"
+            }"
+          >
+            ${dom}
+          </button>
+        `;
+      }).join("");
+
+      const filtered = activeDomain === "All"
+        ? VERIFIED_DATA.certifications
+        : VERIFIED_DATA.certifications.filter((c) => c.domain === activeDomain);
+
+      const grid = document.getElementById("certs-grid");
+      grid.innerHTML = filtered.map((c) => `
+        <div class="term-panel p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded bg-[#00e5ff]/10 border border-[#00e5ff]/30 font-mono text-[10px] text-[#00e5ff]">
+                ${c.domain}
+              </span>
+              <i data-lucide="award" class="w-5 h-5 text-[#00ff9d] shrink-0"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">${c.issuer}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">${c.summary}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between font-mono text-xs">
+            <span class="text-[#00ff9d]">EUROPASS_VERIFIED</span>
+            <button type="button" onclick="openCertModal('${c.id}')" class="px-3 py-1.5 rounded bg-[#00ff9d]/10 hover:bg-[#00ff9d]/20 text-[#00ff9d] border border-[#00ff9d]/35 cursor-pointer transition">
+              [Inspect]
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      if (window.lucide) lucide.createIcons();
+      initTiltCards();
+    }
+
+    function openCertModal(certId) {
+      const cert = VERIFIED_DATA.certifications.find((c) => c.id === certId);
+      if (!cert) return;
+      const modal = document.getElementById("cert-modal");
+      document.getElementById("cert-modal-content").innerHTML = `
+        <div class="p-5 rounded-xl bg-[#030508] border border-[#00ff9d]/35 space-y-2 text-center">
+          <span class="font-mono text-xs text-[#00ff9d]">ISSUING_ORGANIZATION</span>
+          <h3 class="text-2xl font-bold text-white">${cert.issuer}</h3>
+          <p class="font-mono text-xs text-[#00e5ff]">${cert.domain}</p>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">${cert.summary}</p>
+        <div class="p-3 rounded bg-[#030508] border border-slate-800 font-mono text-xs text-slate-400">
+          Recipient: <strong class="text-white">Rahul Maskare</strong> | Source: Official Europass e-Portfolio
+        </div>
+        <a href="${VERIFIED_DATA.europassUrl}" target="_blank" rel="noopener noreferrer" class="w-full btn-hacker-primary py-3 text-xs inline-flex items-center justify-center gap-2">
+          <span>Verify on Official Europass Profile</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      `;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== RENDER PROJECTS SHOWCASE ====================
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      grid.innerHTML = VERIFIED_DATA.projects.map((p) => `
+        <article class="term-panel p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#00ff9d]">${p.codeName}</span>
+              <i data-lucide="${p.id === "proj-ai-face" ? "scan-face" : "shield-check"}" class="w-5 h-5 text-[#00e5ff]"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white">${p.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">${p.description}</p>
+            <ul class="space-y-2 text-xs text-slate-300 font-mono">
+              ${p.architecture.map((line) => `<li class="flex items-start gap-2"><span class="text-[#00ff9d]">&gt;</span><span>${line}</span></li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              ${p.tags.map((t) => `<span class="px-2.5 py-1 rounded bg-[#030508] border border-slate-800 font-mono text-xs text-[#00e5ff]">${t}</span>`).join("")}
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-400">EUROPASS_VERIFIED_PROJECT</span>
+              <button type="button" onclick="openProjectModal('${p.id}')" class="btn-hacker-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                <span>./architecture.sh</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      if (window.lucide) lucide.createIcons();
+      initTiltCards();
+    }
+
+    function openProjectModal(projId) {
+      const proj = VERIFIED_DATA.projects.find((p) => p.id === projId);
+      if (!proj) return;
+      const modal = document.getElementById("project-modal");
+      document.getElementById("project-modal-content").innerHTML = `
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs text-[#00ff9d]">${proj.codeName}</span>
+          <h3 class="text-2xl font-bold text-white">${proj.title}</h3>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">${proj.description}</p>
+        <div class="p-4 rounded-xl bg-[#030508] border border-slate-800 space-y-2.5 font-mono text-xs">
+          <div class="text-[#00e5ff] font-semibold">TECHNICAL_ARCHITECTURE_OVERVIEW:</div>
+          ${proj.architecture.map((a) => `<div class="text-slate-300 flex items-start gap-2"><span class="text-[#00ff9d]">&gt;</span><span>${a}</span></div>`).join("")}
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${proj.tags.map((t) => `<span class="px-2.5 py-1 rounded bg-[#00ff9d]/10 border border-[#00ff9d]/30 font-mono text-xs text-[#00ff9d]">${t}</span>`).join("")}
+        </div>
+      `;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== MODALS, MOBILE MENU & CONTACT COMPOSER ====================
+    function initModalsAndContact() {
+      const cvModal = document.getElementById("cv-modal");
+      document.getElementById("open-cv-btn").addEventListener("click", () => {
+        cvModal.classList.remove("hidden");
+        cvModal.classList.add("flex");
+      });
+      document.getElementById("close-cv-btn").addEventListener("click", () => {
+        cvModal.classList.add("hidden");
+        cvModal.classList.remove("flex");
+      });
+
+      const certModal = document.getElementById("cert-modal");
+      document.getElementById("close-cert-modal").addEventListener("click", () => {
+        certModal.classList.add("hidden");
+        certModal.classList.remove("flex");
+      });
+
+      const projectModal = document.getElementById("project-modal");
+      document.getElementById("close-project-modal").addEventListener("click", () => {
+        projectModal.classList.add("hidden");
+        projectModal.classList.remove("flex");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          [cvModal, certModal, projectModal].forEach((m) => {
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+          });
+        }
+      });
+
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        const hidden = mobileMenu.classList.toggle("hidden");
+        mobileBtn.setAttribute("aria-expanded", String(!hidden));
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((l) => {
+        l.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.getElementById("copy-europass-btn").addEventListener("click", () => {
+        copyToClipboard(VERIFIED_DATA.europassUrl, "Verified Europass profile URL copied to clipboard.");
+      });
+
+      document.getElementById("copy-formatted-msg-btn").addEventListener("click", () => {
+        const name = document.getElementById("contact-name").value.trim() || "Sender";
+        const org = document.getElementById("contact-org").value.trim();
+        const subject = document.getElementById("contact-subject").value.trim() || "Cybersecurity / Network Security Inquiry";
+        const body = document.getElementById("contact-message").value.trim();
+        if (!body) {
+          showToast("Please enter a message body first.", "error");
+          return;
+        }
+        const formatted = `To: Rahul Maskare (Cybersecurity & Network Security Engineer)\nFrom: ${name}${org ? ` (${org})` : ""}\nSubject: ${subject}\n\n${body}`;
+        copyToClipboard(formatted, "Formatted message copied to clipboard.");
+      });
+
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("contact-name").value.trim();
+        const org = document.getElementById("contact-org").value.trim();
+        const subject = document.getElementById("contact-subject").value.trim();
+        const body = document.getElementById("contact-message").value.trim();
+        if (!name || !subject || !body) {
+          showToast("Please complete name, subject, and message.", "error");
+          return;
+        }
+        const mailBody = encodeURIComponent(`From: ${name}${org ? ` (${org})` : ""}\n\n${body}`);
+        window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${mailBody}`;
+        showToast("Opening default email client with formatted message.", "info");
+      });
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(successMsg, "info");
+    }
+
+    function initScrollProgress() {
+      const bar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        const st = window.scrollY;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = `${dh > 0 ? (st / dh) * 100 : 0}%`;
+      });
+    }
+  </script>
+</body>
+</html>
