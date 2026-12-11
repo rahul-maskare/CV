@@ -95,7 +95,7 @@ function render(D){
   const em=D.email.join(""),ph=D.phone.join(""),cc=$("div","contact");
   const b1=$("button","btn","Reveal email");b1.onclick=()=>{const a=$("a","btn",em);a.href="mailto:"+em;b1.replaceWith(a)};
   const b2=$("button","btn ghost","Reveal phone / WhatsApp");b2.onclick=()=>{const a=$("a","btn ghost",ph);a.href="tel:"+ph.replace(/\s/g,"");b2.replaceWith(a)};
-  add(cc,b1,b2,lnk("LinkedIn ↗",D.links.linkedin,"btn ghost"));
+  add(cc,b1);if(ph)cc.append(b2);cc.append(lnk("LinkedIn ↗",D.links.linkedin,"btn ghost"));
   s.append(add($("div","card"),cc,$("p","secure mono","🔒 Contact details appear only when you click.")));
 
   const foot=$("footer"),fw=$("div","wrap mono","© "+new Date().getFullYear()+" "+D.name+" · "+D.location);
